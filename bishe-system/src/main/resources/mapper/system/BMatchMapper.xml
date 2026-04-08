@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishe.system.mapper.BMatchMapper">
+    
+    <resultMap type="BMatch" id="BMatchResult">
+        <result property="matchId"    column="match_id"    />
+        <result property="tournamentId"    column="tournament_id"    />
+        <result property="teamAId"    column="team_a_id"    />
+        <result property="teamBId"    column="team_b_id"    />
+        <result property="scoreA"    column="score_a"    />
+        <result property="scoreB"    column="score_b"    />
+        <result property="winnerId"    column="winner_id"    />
+        <result property="matchTime"    column="match_time"    />
+        <result property="status"    column="status"    />
+        <result property="roundName"    column="round_name"    />
+        <result property="mapName"    column="map_name"    />
+        <result property="bpState"    column="bp_state"    />
+        <result property="proofUrl"    column="proof_url"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="teamAName"    column="team_a_name"    />
+        <result property="teamBName"    column="team_b_name"    />
+        <result property="tournamentName"    column="tournament_name"    />
+    </resultMap>
+
+    <sql id="selectBMatchVo">
+        select m.match_id, m.tournament_id, m.team_a_id, m.team_b_id, m.score_a, m.score_b, m.winner_id, m.match_time, m.status, m.round_name, m.map_name, m.bp_state, m.proof_url, m.create_by, m.create_time, m.update_by, m.update_time,
+        t1.team_name as team_a_name, t2.team_name as team_b_name, tr.name as tournament_name
+        from b_match m
+        left join b_team t1 on m.team_a_id = t1.team_id
+        left join b_team t2 on m.team_b_id = t2.team_id
+        left join b_tournament tr on m.tournament_id = tr.tournament_id
+    </sql>
+
+    <select id="selectBMatchList" parameterType="BMatch" resultMap="BMatchResult">
+        <include refid="selectBMatchVo"/>
+        <where>  
+            <if test="tournamentId != null "> and m.tournament_id = #{tournamentId}</if>
+            <if test="teamAId != null "> and m.team_a_id = #{teamAId}</if>
+            <if test="teamBId != null "> and m.team_b_id = #{teamBId}</if>
+            <if test="teamId != null "> and (m.team_a_id = #{teamId} or m.team_b_id = #{teamId})</if>
+            <if test="winnerId != null "> and m.winner_id = #{winnerId}</if>
+            <if test="status != null  and status != ''"> and m.status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectBMatchById" parameterType="Long" resultMap="BMatchResult">
+        <include refid="selectBMatchVo"/>
+        where m.match_id = #{matchId}
+    </select>
+        
+    <insert id="insertBMatch" parameterType="BMatch" useGeneratedKeys="true" keyProperty="matchId">
+        insert into b_match
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="tournamentId != null">tournament_id,</if>
+            <if test="teamAId != null">team_a_id,</if>
+            <if test="teamBId != null">team_b_id,</if>
+            <if test="scoreA != null">score_a,</if>
+            <if test="scoreB != null">score_b,</if>
+            <if test="winnerId != null">winner_id,</if>
+            <if test="matchTime != null">match_time,</if>
+            <if test="status != null">status,</if>
+            <if test="roundName != null">round_name,</if>
+            <if test="mapName != null">map_name,</if>
+            <if test="bpState != null">bp_state,</if>
+            <if test="proofUrl != null">proof_url,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="tournamentId != null">#{tournamentId},</if>
+            <if test="teamAId != null">#{teamAId},</if>
+            <if test="teamBId != null">#{teamBId},</if>
+            <if test="scoreA != null">#{scoreA},</if>
+            <if test="scoreB != null">#{scoreB},</if>
+            <if test="winnerId != null">#{winnerId},</if>
+            <if test="matchTime != null">#{matchTime},</if>
+            <if test="status != null">#{status},</if>
+            <if test="roundName != null">#{roundName},</if>
+            <if test="mapName != null">#{mapName},</if>
+            <if test="bpState != null">#{bpState},</if>
+            <if test="proofUrl != null">#{proofUrl},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBMatch" parameterType="BMatch">
+        update b_match
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="tournamentId != null">tournament_id = #{tournamentId},</if>
+            <if test="teamAId != null">team_a_id = #{teamAId},</if>
+            <if test="teamBId != null">team_b_id = #{teamBId},</if>
+            <if test="scoreA != null">score_a = #{scoreA},</if>
+            <if test="scoreB != null">score_b = #{scoreB},</if>
+            <if test="winnerId != null">winner_id = #{winnerId},</if>
+            <if test="matchTime != null">match_time = #{matchTime},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="roundName != null">round_name = #{roundName},</if>
+            <if test="mapName != null">map_name = #{mapName},</if>
+            <if test="bpState != null">bp_state = #{bpState},</if>
+            <if test="proofUrl != null">proof_url = #{proofUrl},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where match_id = #{matchId}
+    </update>
+
+    <delete id="deleteBMatchById" parameterType="Long">
+        delete from b_match where match_id = #{matchId}
+    </delete>
+
+    <delete id="deleteBMatchByIds" parameterType="String">
+        delete from b_match where match_id in 
+        <foreach item="matchId" collection="array" open="(" separator="," close=")">
+            #{matchId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteBMatchByTournamentId" parameterType="Long">
+        delete from b_match where tournament_id = #{tournamentId}
+    </delete>
+</mapper>

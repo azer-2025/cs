@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishe.system.mapper.BMapBpMapper">
+    
+    <resultMap type="BMapBp" id="BMapBpResult">
+        <result property="bpId"    column="bp_id"    />
+        <result property="matchId"    column="match_id"    />
+        <result property="teamId"    column="team_id"    />
+        <result property="mapName"    column="map_name"    />
+        <result property="actionType"    column="action_type"    />
+        <result property="actionOrder"    column="action_order"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectBMapBpVo">
+        select bp_id, match_id, team_id, map_name, action_type, action_order, create_time from b_map_bp
+    </sql>
+
+    <select id="selectBMapBpList" parameterType="BMapBp" resultMap="BMapBpResult">
+        <include refid="selectBMapBpVo"/>
+        <where>  
+            <if test="matchId != null "> and match_id = #{matchId}</if>
+            <if test="teamId != null "> and team_id = #{teamId}</if>
+            <if test="mapName != null  and mapName != ''"> and map_name = #{mapName}</if>
+        </where>
+    </select>
+        
+    <insert id="insertBMapBp" parameterType="BMapBp" useGeneratedKeys="true" keyProperty="bpId">
+        insert into b_map_bp
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="matchId != null">match_id,</if>
+            <if test="teamId != null">team_id,</if>
+            <if test="mapName != null">map_name,</if>
+            <if test="actionType != null">action_type,</if>
+            <if test="actionOrder != null">action_order,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="matchId != null">#{matchId},</if>
+            <if test="teamId != null">#{teamId},</if>
+            <if test="mapName != null">#{mapName},</if>
+            <if test="actionType != null">#{actionType},</if>
+            <if test="actionOrder != null">#{actionOrder},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <delete id="deleteBMapBpById" parameterType="Long">
+        delete from b_map_bp where bp_id = #{bpId}
+    </delete>
+</mapper>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishe.system.mapper.BFrontUserMapper">
+    
+    <resultMap type="BFrontUser" id="BFrontUserResult">
+        <result property="userId"    column="user_id"    />
+        <result property="username"    column="username"    />
+        <result property="password"    column="password"    />
+        <result property="realName"    column="real_name"    />
+        <result property="steamId"    column="steam_id"    />
+        <result property="teamId"    column="team_id"    />
+        <result property="isCaptain"    column="is_captain"    />
+        <result property="email"    column="email"    />
+        <result property="phonenumber"    column="phonenumber"    />
+        <result property="avatar"    column="avatar"    />
+        <result property="status"    column="status"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectBFrontUserVo">
+        select user_id, username, password, real_name, steam_id, team_id, is_captain, email, phonenumber, avatar, status, del_flag, create_by, create_time, update_by, update_time, remark from b_front_user
+    </sql>
+
+    <select id="selectBFrontUserList" parameterType="BFrontUser" resultMap="BFrontUserResult">
+        <include refid="selectBFrontUserVo"/>
+        <where>  
+            <if test="username != null  and username != ''"> and username like concat('%', #{username}, '%')</if>
+            <if test="realName != null  and realName != ''"> and real_name like concat('%', #{realName}, '%')</if>
+            <if test="steamId != null  and steamId != ''"> and steam_id = #{steamId}</if>
+            <if test="teamId != null "> and team_id = #{teamId}</if>
+            <if test="isCaptain != null  and isCaptain != ''"> and is_captain = #{isCaptain}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectBFrontUserById" parameterType="Long" resultMap="BFrontUserResult">
+        <include refid="selectBFrontUserVo"/>
+        where user_id = #{userId}
+    </select>
+    
+    <select id="checkUsernameUnique" parameterType="String" resultMap="BFrontUserResult">
+        <include refid="selectBFrontUserVo"/>
+        where username = #{username} limit 1
+    </select>
+        
+    <insert id="insertBFrontUser" parameterType="BFrontUser" useGeneratedKeys="true" keyProperty="userId">
+        insert into b_front_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="username != null and username != ''">username,</if>
+            <if test="password != null">password,</if>
+            <if test="realName != null">real_name,</if>
+            <if test="steamId != null">steam_id,</if>
+            <if test="teamId != null">team_id,</if>
+            <if test="isCaptain != null">is_captain,</if>
+            <if test="email != null">email,</if>
+            <if test="phonenumber != null">phonenumber,</if>
+            <if test="avatar != null">avatar,</if>
+            <if test="status != null">status,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="username != null and username != ''">#{username},</if>
+            <if test="password != null">#{password},</if>
+            <if test="realName != null">#{realName},</if>
+            <if test="steamId != null">#{steamId},</if>
+            <if test="teamId != null">#{teamId},</if>
+            <if test="isCaptain != null">#{isCaptain},</if>
+            <if test="email != null">#{email},</if>
+            <if test="phonenumber != null">#{phonenumber},</if>
+            <if test="avatar != null">#{avatar},</if>
+            <if test="status != null">#{status},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBFrontUser" parameterType="BFrontUser">
+        update b_front_user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="username != null and username != ''">username = #{username},</if>
+            <if test="password != null">password = #{password},</if>
+            <if test="realName != null">real_name = #{realName},</if>
+            <if test="steamId != null">steam_id = #{steamId},</if>
+            <if test="teamId != null">team_id = #{teamId},</if>
+            <if test="isCaptain != null">is_captain = #{isCaptain},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="phonenumber != null">phonenumber = #{phonenumber},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where user_id = #{userId}
+    </update>
+
+    <delete id="deleteBFrontUserById" parameterType="Long">
+        delete from b_front_user where user_id = #{userId}
+    </delete>
+
+    <delete id="deleteBFrontUserByIds" parameterType="String">
+        delete from b_front_user where user_id in 
+        <foreach item="userId" collection="array" open="(" separator="," close=")">
+            #{userId}
+        </foreach>
+    </delete>
+
+    <update id="removeUserFromTeam" parameterType="Long">
+        update b_front_user set team_id = null, is_captain = '0' where user_id = #{userId}
+    </update>
+</mapper>

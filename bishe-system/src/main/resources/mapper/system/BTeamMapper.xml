@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishe.system.mapper.BTeamMapper">
+    
+    <resultMap type="BTeam" id="BTeamResult">
+        <result property="teamId"    column="team_id"    />
+        <result property="teamName"    column="team_name"    />
+        <result property="captainId"    column="captain_id"    />
+        <result property="inviteCode"    column="invite_code"    />
+        <result property="logoUrl"    column="logo_url"    />
+        <result property="description"    column="description"    />
+        <result property="status"    column="status"    />
+        <result property="maxPlayers"    column="max_players"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="memberCount"   column="member_count" />
+    </resultMap>
+
+    <sql id="selectBTeamVo">
+        select team_id, team_name, captain_id, invite_code, logo_url, description, status, max_players, del_flag, create_by, create_time, update_by, update_time,
+        (select count(1) from b_front_user u where u.team_id = b_team.team_id) as member_count
+        from b_team
+    </sql>
+
+    <select id="selectBTeamList" parameterType="BTeam" resultMap="BTeamResult">
+        <include refid="selectBTeamVo"/>
+        <where>  
+            <if test="teamName != null  and teamName != ''"> and team_name like concat('%', #{teamName}, '%')</if>
+            <if test="captainId != null "> and captain_id = #{captainId}</if>
+            <if test="inviteCode != null  and inviteCode != ''"> and invite_code = #{inviteCode}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectBTeamById" parameterType="Long" resultMap="BTeamResult">
+        <include refid="selectBTeamVo"/>
+        where team_id = #{teamId}
+    </select>
+        
+    <insert id="insertBTeam" parameterType="BTeam" useGeneratedKeys="true" keyProperty="teamId">
+        insert into b_team
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="teamName != null and teamName != ''">team_name,</if>
+            <if test="captainId != null">captain_id,</if>
+            <if test="inviteCode != null">invite_code,</if>
+            <if test="logoUrl != null">logo_url,</if>
+            <if test="description != null">description,</if>
+            <if test="status != null">status,</if>
+            <if test="maxPlayers != null">max_players,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="teamName != null and teamName != ''">#{teamName},</if>
+            <if test="captainId != null">#{captainId},</if>
+            <if test="inviteCode != null">#{inviteCode},</if>
+            <if test="logoUrl != null">#{logoUrl},</if>
+            <if test="description != null">#{description},</if>
+            <if test="status != null">#{status},</if>
+            <if test="maxPlayers != null">#{maxPlayers},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBTeam" parameterType="BTeam">
+        update b_team
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="teamName != null and teamName != ''">team_name = #{teamName},</if>
+            <if test="captainId != null">captain_id = #{captainId},</if>
+            <if test="inviteCode != null">invite_code = #{inviteCode},</if>
+            <if test="logoUrl != null">logo_url = #{logoUrl},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="maxPlayers != null">max_players = #{maxPlayers},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where team_id = #{teamId}
+    </update>
+
+    <delete id="deleteBTeamById" parameterType="Long">
+        delete from b_team where team_id = #{teamId}
+    </delete>
+
+    <delete id="deleteBTeamByIds" parameterType="String">
+        delete from b_team where team_id in 
+        <foreach item="teamId" collection="array" open="(" separator="," close=")">
+            #{teamId}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishe.system.mapper.BEnrollmentMapper">
+    
+    <resultMap type="BEnrollment" id="BEnrollmentResult">
+        <result property="enrollmentId"    column="enrollment_id"    />
+        <result property="tournamentId"    column="tournament_id"    />
+        <result property="teamId"    column="team_id"    />
+        <result property="status"    column="status"    />
+        <result property="enrollmentTime"    column="enrollment_time"    />
+        <result property="playerIds"    column="player_ids"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectBEnrollmentVo">
+        select enrollment_id, tournament_id, team_id, status, enrollment_time, player_ids, remark from b_enrollment
+    </sql>
+
+    <select id="selectBEnrollmentList" parameterType="BEnrollment" resultMap="BEnrollmentResult">
+        <include refid="selectBEnrollmentVo"/>
+        <where>  
+            <if test="tournamentId != null "> and tournament_id = #{tournamentId}</if>
+            <if test="teamId != null "> and team_id = #{teamId}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectBEnrollmentById" parameterType="Long" resultMap="BEnrollmentResult">
+        <include refid="selectBEnrollmentVo"/>
+        where enrollment_id = #{enrollmentId}
+    </select>
+        
+    <insert id="insertBEnrollment" parameterType="BEnrollment" useGeneratedKeys="true" keyProperty="enrollmentId">
+        insert into b_enrollment
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="tournamentId != null">tournament_id,</if>
+            <if test="teamId != null">team_id,</if>
+            <if test="status != null">status,</if>
+            <if test="enrollmentTime != null">enrollment_time,</if>
+            <if test="playerIds != null">player_ids,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="tournamentId != null">#{tournamentId},</if>
+            <if test="teamId != null">#{teamId},</if>
+            <if test="status != null">#{status},</if>
+            <if test="enrollmentTime != null">#{enrollmentTime},</if>
+            <if test="playerIds != null">#{playerIds},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBEnrollment" parameterType="BEnrollment">
+        update b_enrollment
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="tournamentId != null">tournament_id = #{tournamentId},</if>
+            <if test="teamId != null">team_id = #{teamId},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="enrollmentTime != null">enrollment_time = #{enrollmentTime},</if>
+            <if test="playerIds != null">player_ids = #{playerIds},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where enrollment_id = #{enrollmentId}
+    </update>
+
+    <delete id="deleteBEnrollmentById" parameterType="Long">
+        delete from b_enrollment where enrollment_id = #{enrollmentId}
+    </delete>
+
+    <delete id="deleteBEnrollmentByIds" parameterType="String">
+        delete from b_enrollment where enrollment_id in 
+        <foreach item="enrollmentId" collection="array" open="(" separator="," close=")">
+            #{enrollmentId}
+        </foreach>
+    </delete>
+</mapper>

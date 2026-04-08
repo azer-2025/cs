@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bishe.system.mapper.BTournamentMapper">
+    
+    <resultMap type="BTournament" id="BTournamentResult">
+        <result property="tournamentId"    column="tournament_id"    />
+        <result property="name"    column="name"    />
+        <result property="description"    column="description"    />
+        <result property="rules"    column="rules"    />
+        <result property="prizePool"    column="prize_pool"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="status"    column="status"    />
+        <result property="maxTeams"    column="max_teams"    />
+        <result property="mapPool"    column="map_pool"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectBTournamentVo">
+        select tournament_id, name, description, rules, prize_pool, start_time, end_time, status, max_teams, map_pool, create_by, create_time, update_by, update_time from b_tournament
+    </sql>
+
+    <select id="selectBTournamentList" parameterType="BTournament" resultMap="BTournamentResult">
+        <include refid="selectBTournamentVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectBTournamentById" parameterType="Long" resultMap="BTournamentResult">
+        <include refid="selectBTournamentVo"/>
+        where tournament_id = #{tournamentId}
+    </select>
+        
+    <insert id="insertBTournament" parameterType="BTournament" useGeneratedKeys="true" keyProperty="tournamentId">
+        insert into b_tournament
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">name,</if>
+            <if test="description != null">description,</if>
+            <if test="rules != null">rules,</if>
+            <if test="prizePool != null">prize_pool,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="status != null">status,</if>
+            <if test="maxTeams != null">max_teams,</if>
+            <if test="mapPool != null">map_pool,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="description != null">#{description},</if>
+            <if test="rules != null">#{rules},</if>
+            <if test="prizePool != null">#{prizePool},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="status != null">#{status},</if>
+            <if test="maxTeams != null">#{maxTeams},</if>
+            <if test="mapPool != null">#{mapPool},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBTournament" parameterType="BTournament">
+        update b_tournament
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="rules != null">rules = #{rules},</if>
+            <if test="prizePool != null">prize_pool = #{prizePool},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="maxTeams != null">max_teams = #{maxTeams},</if>
+            <if test="mapPool != null">map_pool = #{mapPool},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where tournament_id = #{tournamentId}
+    </update>
+
+    <delete id="deleteBTournamentById" parameterType="Long">
+        delete from b_tournament where tournament_id = #{tournamentId}
+    </delete>
+
+    <delete id="deleteBTournamentByIds" parameterType="String">
+        delete from b_tournament where tournament_id in 
+        <foreach item="tournamentId" collection="array" open="(" separator="," close=")">
+            #{tournamentId}
+        </foreach>
+    </delete>
+</mapper>
